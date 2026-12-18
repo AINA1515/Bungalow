@@ -102,19 +102,6 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
-    page([
-        'saisie' => $saisie,
-        'jour' => $jour,
-        'message' => ['type' => 'ok', 'texte' => 'Dates, durée, adultes et capacité valides (R1, R3, R4).'],
-    ]);
-});
-// Routes à ajouter ensuite (voir tp-etudiant.md) :
-
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-
-Flight::route('POST /devis', function (): void {
-    $saisie = demande();
     $db = Base::ouvrir();
     $fonctions = new FunctionBase($db);
 
@@ -141,6 +128,8 @@ Flight::route('POST /devis', function (): void {
 
     page([
         'saisie' => $saisie,
+        'jour' => $jour,
+        'message' => ['type' => 'ok', 'texte' => 'Dates, durée, adultes et capacité valides (R1, R3, R4).'],
         'resultat' => [
             'erreurs' => [],
             'lignes' => [
@@ -152,7 +141,6 @@ Flight::route('POST /devis', function (): void {
         ],
     ]);
 });
-
 //   POST /reserver       enregistre la réservation
 
 Flight::route('POST /reserver', fn() => page());
