@@ -8,6 +8,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\FunctionBase;
+use Bungalows\Reduction;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -75,6 +76,13 @@ Flight::route('POST /devis', function (): void {
         $saisie['adultes']
     );
 
+    $nuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+    $pourcentageReduction = Reduction::longueDuree($nuits);
+    $prixApresReduction = intdiv(
+        Reduction::$base * (100 - $pourcentageReduction),
+        100
+    );
+
     $db = Base::ouvrir();
     $fonctions = new FunctionBase($db);
     $capacite = $fonctions->capaciteDuBungalow($saisie['id_bungalow']);
@@ -129,6 +137,9 @@ Flight::route('POST /devis', function (): void {
         'resultat' => [
             'erreurs' => [],
             'lignes' => [
+                ['Nombre de nuits', (string) $nuits],
+                ['Remise longue durée', $pourcentageReduction . ' %'],
+                ['Prix après réduction (test)', $prixApresReduction . ' Ar par nuit'],
                 ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
                 ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],
             ],
