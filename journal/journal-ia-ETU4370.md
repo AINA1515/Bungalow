@@ -27,9 +27,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : Pour le niveau 1, je n'ai pas constaté d'erreur factuelle de l'IA dans les contrôles R1, R3 et R4. J'ai vérifié avec `curl` que la date impossible `2027-02-30` est refusée.
+2. Une chose comprise grâce à elle : Les enfants occupent une place par paire, avec arrondi au supérieur ; 5 enfants comptent pour 3 places.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R4 limite le séjour à 30 nuits et exige au moins un adulte.
 
 ## Déclaration
 
