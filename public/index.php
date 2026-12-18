@@ -78,14 +78,19 @@ Flight::route('POST /devis', function (): void {
 
     $nuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
     $pourcentageReduction = Reduction::longueDuree($nuits);
-    $prixApresReduction = intdiv(
-        Reduction::$base * (100 - $pourcentageReduction),
-        100
-    );
 
     $db = Base::ouvrir();
     $fonctions = new FunctionBase($db);
     $capacite = $fonctions->capaciteDuBungalow($saisie['id_bungalow']);
+    $sejoursTermines = $fonctions->nombreSejoursTermines($saisie['email'], $jour);
+    $hauteSaison = Reduction::contientHauteSaison($saisie['arrivee'], $saisie['depart']);
+    $pourcentageFidelite = Reduction::fidelite($sejoursTermines, $hauteSaison);
+    // Les remises ne se cumulent pas : on retient la plus élevée.
+    $pourcentageApplique = max($pourcentageReduction, $pourcentageFidelite);
+    $prixApresReduction = intdiv(
+        Reduction::$base * (100 - $pourcentageApplique),
+        100
+    );
 
     if ($capacite === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
@@ -139,6 +144,9 @@ Flight::route('POST /devis', function (): void {
             'lignes' => [
                 ['Nombre de nuits', (string) $nuits],
                 ['Remise longue durée', $pourcentageReduction . ' %'],
+                ['Séjours terminés du client', (string) $sejoursTermines],
+                ['Remise fidélité', $pourcentageFidelite . ' %'],
+                ['Remise appliquée', $pourcentageApplique . ' %'],
                 ['Prix après réduction (test)', $prixApresReduction . ' Ar par nuit'],
                 ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
                 ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],

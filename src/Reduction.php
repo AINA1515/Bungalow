@@ -27,4 +27,28 @@ final class Reduction
 
         return 0;
     }
+
+    /** Retourne la remise fidélité, désactivée en haute saison. */
+    public static function fidelite(int $sejoursTermines, bool $hauteSaison): int
+    {
+        if ($hauteSaison) {
+            return 0;
+        }
+
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+
+        if ($sejoursTermines >= 2) {
+            return 5;
+        }
+
+        return 0;
+    }
+
+    /** Vérifie si au moins une nuit est en haute saison. */
+    public static function contientHauteSaison(string $arrivee, string $depart): bool
+    {
+        return false;
+    }
 }

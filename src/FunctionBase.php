@@ -60,4 +60,23 @@ final class FunctionBase
 
         return $capacite === false ? null : (int) $capacite;
     }
+
+    /** Compte les séjours confirmés déjà terminés pour un client. */
+    public function nombreSejoursTermines(string $email, string $jour): int
+    {
+        $requete = $this->db->prepare(
+            'SELECT COUNT(*)
+             FROM reservation
+             WHERE statut = :statut
+               AND depart <= :jour
+               AND UPPER(TRIM(email)) = UPPER(TRIM(:email))'
+        );
+        $requete->execute([
+            'statut' => 'CONFIRMEE',
+            'jour' => $jour,
+            'email' => $email,
+        ]);
+
+        return (int) $requete->fetchColumn();
+    }
 }
