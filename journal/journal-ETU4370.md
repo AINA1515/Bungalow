@@ -43,7 +43,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `c9c4dc5` | À transmettre à Aina : `/devis` appelle `Dates::chevauchement()` et `Dates::fermetureDisponible()`, qui n'existent plus dans `Dates.php`; ces méthodes sont dans `Validation.php`. Le contrôle charge aussi les réservations et les filtre en PHP, alors que l'énoncé demande une requête SQL paramétrée qui compte les conflits. | Regroupement des contrôles des deux membres dans `Validation.php` et intégration dans la route `/devis` (`56aab66`). |
 | 2 | `d616436` | À transmettre à Aina : `Tarification::$base = 180000` est déclarée mais n'est pas utilisée ; le devis récupère le prix de base depuis la base de données. Supprimer cette propriété ou clarifier son rôle pour éviter deux sources de prix. | À compléter après retour |
-| 3 | | | |
+| 3 | `81d8a65` | À transmettre à Aina : la vérification des conflits et l'insertion sont bien protégées par `BEGIN IMMEDIATE`, avec `COMMIT` ou `ROLLBACK`. En revanche, `/reserver` reprend `net`, `taxe` et `acompte` depuis les données POST sans recalculer le devis côté serveur, contrairement à la consigne du niveau 3. Recalculer ces montants avant l'enregistrement pour éviter qu'une modification du formulaire change le prix. | À compléter après correction |
 
 ## Étiquettes de fin de niveau posées par moi
 
