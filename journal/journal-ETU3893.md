@@ -35,7 +35,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `7f3cc26` | Relecture des validations du niveau 1 et vérification des jeux d'essai (dates, durée, adultes et capacité). | Regroupement des contrôles des deux membres dans `Validation.php` et intégration dans la route `/devis` (`56aab66`). |
 | 2 | `642dddf` | Relecture de l'intégration de la durée minimale et des calculs de tarification du niveau 2 ; vérification de la cohérence avec les remises, la taxe et l'acompte. | Regroupement des deux projets et résolution des différences de tarification dans `index.php` et `Tarification.php` (`e412f29`). |
-| 3 | | | |
+| 3 | `063b654` | Relecture de l'annulation du niveau 3 : pénalité selon le délai, haute saison et remboursement. | Intégration de l'annulation du binôme dans la branche `dev` après ajustement de R13 (`df5f46d`). |
 
 ## Étiquettes de fin de niveau posées par moi
 
