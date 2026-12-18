@@ -6,12 +6,9 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-use Bungalows\FunctionAcc;
-use Bungalows\ValidationCapacite;
-use Bungalows\ValidationDates;
-use Bungalows\ValidationSejour;
 use Bungalows\Dates;
 use Bungalows\FunctionBase;
+use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -61,7 +58,7 @@ Flight::route('GET /', fn() => page());
 Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
-    $refus = ValidationDates::verifier($saisie['arrivee'], $saisie['depart'], $jour);
+    $refus = Validation::dates($saisie['arrivee'], $saisie['depart'], $jour);
 
     if ($refus !== []) {
         page([
@@ -72,7 +69,7 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
-    $refus = ValidationSejour::verifier(
+    $refus = Validation::sejour(
         $saisie['arrivee'],
         $saisie['depart'],
         $saisie['adultes']
@@ -85,7 +82,7 @@ Flight::route('POST /devis', function (): void {
     } else {
         $refus = array_merge(
             $refus,
-            ValidationCapacite::verifier(
+            Validation::capacite(
                 $saisie['adultes'],
                 $saisie['enfants'],
                 $capacite
