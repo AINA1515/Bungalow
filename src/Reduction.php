@@ -13,6 +13,9 @@ final class Reduction
     /** Taxe de séjour par adulte et par nuit, en ariary. */
     public static int $taxeParAdulteParNuit = 2000;
 
+    /** Pourcentage de l'acompte payé en ligne. */
+    public static int $acomptePourcentage = 30;
+
     /**
      * Retourne le pourcentage de remise longue durée.
      *

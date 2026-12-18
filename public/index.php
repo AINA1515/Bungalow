@@ -91,10 +91,27 @@ Flight::route('POST /devis', function (): void {
         Reduction::$base * (100 - $pourcentageApplique),
         100
     );
+    $sousTotal = Reduction::$base * $nuits;
+    $net = $prixApresReduction * $nuits;
+    $joursAvantArrivee = Dates::ecartJours($jour, $saisie['arrivee']);
+    if ($joursAvantArrivee < 7) {
+        $acompte = $net;
+    } else {
+        $acompte = min(
+            $net,
+            intdiv(
+                $net * Reduction::$acomptePourcentage + 999,
+                100
+            )
+        );
+        $acompte = intdiv($acompte + 999, 1000) * 1000;
+        $acompte = min($acompte, $net);
+    }
     $nuitsTaxees = min($nuits, 7);
     $taxeSejour = $saisie['adultes']
         * $nuitsTaxees
         * Reduction::$taxeParAdulteParNuit;
+    $total = $net + $taxeSejour;
 
     if ($capacite === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
@@ -151,8 +168,11 @@ Flight::route('POST /devis', function (): void {
                 ['Séjours terminés du client', (string) $sejoursTermines],
                 ['Remise fidélité', $pourcentageFidelite . ' %'],
                 ['Remise appliquée', $pourcentageApplique . ' %'],
-                ['Prix après réduction (test)', $prixApresReduction . ' Ar par nuit'],
+                ['Sous-total', $sousTotal . ' Ar'],
+                ['Net hors taxe', $net . ' Ar'],
                 ['Taxe de séjour', $taxeSejour . ' Ar'],
+                ['Total', $total . ' Ar'],
+                ['Acompte', $acompte . ' Ar'],
                 ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
                 ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],
             ],
