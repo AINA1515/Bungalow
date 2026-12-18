@@ -31,9 +31,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 12 | 18/12 14h50 | 2 | Calcul et affichage du prix de chaque nuit (R6) | `2d103f9` | `curl` Ylang du 14 au 19 juillet : 144 000, 180 000, 216 000, 216 000 et 180 000 Ar ; `php -r` : 1,5 Ar arrondi à 2 Ar | Saison, vendredi/samedi et arrondi demi-supérieur vérifiés |
 | 13 | 18/12 15h00 | 2 | Fonction de calcul du séjour minimal (R7) | `5a82291` | Non exécuté | Renvoie 5 nuits pour Noël, sinon 3 en haute saison, sinon 1 |
 | 14 | 18/12 15h09 | 2 | Intégration du minimum de séjour R7 dans `/devis` | `642dddf` | `curl` : Vanille, 24–27 décembre 2027 (3 nuits) → refus, 5 nuits minimum | Vérifié avec la commande `curl` |
-| 15 | 18/12 15h48 | 3 | Fonction de choix du taux de pénalité R13 selon le délai et la haute saison à l'arrivée | `a480318` | Non exécuté | Gère les seuils normaux et doublés de R14 |
-| 16 | 18/12 15h52 | 3 | Calcul de la pénalité, du remboursement et du reste dû (R13) | `873115b` | Non exécuté | Arrondit la pénalité à l’ariary avec demi-supérieur |
-| 17 | 18/12 16h02  | 3 | Route d’annulation avec calcul R13/R14 et suppression logique | À compléter après commit | Non exécuté | Vérifie l’existence, le statut, la date et enregistre les montants |
+| 15 | 18/12 15h48 | 3 | Fonction de choix du taux de pénalité R13 selon le délai et la haute saison à l'arrivée | `a480318` | `php -r` : vérification des seuils normaux et haute saison, y compris arrivée dépassée | Seuils R13/R14 vérifiés |
+| 16 | 18/12 15h52 | 3 | Calcul de la pénalité, du remboursement et du reste dû (R13) | `873115b` | `php -r` : pénalité 70 000 Ar, remboursement 0, reste dû 20 000 Ar ; cas 30 % ; 1,5 Ar arrondi à 2 Ar | Formules et arrondi demi-supérieur vérifiés |
+| 17 | 18/12 16h02 | 3 | Route d’annulation avec calcul R13/R14 et suppression logique | `6a1f52a` | Méthodes de calcul vérifiées avec `php -r` ; route non testée sur la base | Vérifie existence, statut et date, puis enregistre l’annulation logique |
 
 ## Relectures croisées
 
