@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows;
@@ -43,5 +44,56 @@ final class Dates
             $liste[] = $n;
         }
         return $liste;
+    }
+
+    /**
+     * Vérifie qu'un séjour demandé ne chevauche aucune réservation confirmée.
+     *
+     * @param list<array<string, mixed>> $reservations
+     */
+    public static function chevauchement(
+        array $reservations,
+        string $dateArrivee,
+        string $dateDepart
+    ): bool {
+        foreach ($reservations as $reservation) {
+            if (($reservation['statut']) !== 'CONFIRMEE') {
+                continue;
+            }
+
+            $arrivee = (string) ($reservation['arrivee'] ?? '');
+            $depart = (string) ($reservation['depart'] ?? '');
+
+            // Deux périodes [A, D[ se chevauchent si A < autreD
+            // et autreA < D.
+            if ($dateArrivee < $depart && $arrivee < $dateDepart) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Vérifie qu'un séjour ne tombe dans aucune période de fermeture.
+     * Retourne false si le séjour partage au moins une nuit avec une fermeture.
+     *
+     * @param list<array<string, mixed>> $fermetures
+     */
+    public static function fermetureDisponible(
+        array $fermetures,
+        string $dateArrivee,
+        string $dateDepart
+    ): bool {
+        foreach ($fermetures as $fermeture) {
+            $debut = (string) ($fermeture['debut'] ?? '');
+            $fin = (string) ($fermeture['fin'] ?? '');
+
+            if ($dateArrivee < $fin && $debut < $dateDepart) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
