@@ -23,6 +23,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 12h19 | 1 | Route et lecture de capacité pour R3 | `988139e` |  Vanille 2 adultes/4 enfants accepté ; 2 adultes/5 enfants refusé | Cas prévus, résultat à confirmer avec `curl` |
 | 5 | 18/12 12h43 | 1 | Fonction de validation R4 et déplacement de `capaciteDuBungalow()` | `75f911e` | Non exécuté | Fonction R4 prête ; méthode déplacée dans `FunctionAcc.php` |
 | 6 | 18/12 12h58 | 1 | Branchement de la validation R4 dans `/devis` | `fdeb57f` | `curl` : Ylang, 31 nuits, 0 adulte/5 enfants → refus durée, adulte et capacité (3 places nécessaires pour 2) | Vérifié avec la commande `curl` |
+| 7 | 18/12 14h11 | 2 | Coefficient saisonnier par nuit (R5) | `470579c` | Non exécuté | Méthode `Tarification::coefficientSaison()` renvoie 100, 120 ou 150 |
+| 8 | 18/12 14h17 | 2 | Coefficient saisonnier pour chaque nuit du séjour (R5) | `e3813ee` | Non exécuté | Méthode `Tarification::coefficientsParNuit()` utilise `Dates::nuits()` |
+| 9 | 18/12 14h24 | 2 | Affichage des coefficients R5 dans `/devis` | `36e1a37` | `curl` du 14 au 16 juillet : libellés des nuits visibles, pourcentages non capturés | Résultat partiel ; relancer avec `grep -A1` |
+| 10 | 18/12 14h38 | 2 | Coefficient week-end (R6) | `20eeed6` | Non exécuté | Retourne 120 le vendredi/samedi et 100 les autres nuits |
+| 11 | 18/12 14h43 | 2 | Fonction de lecture du prix de base du bungalow (R6) | `f9063e1` | Non exécuté | Lecture de `prix_base` avec une requête préparée |
+| 12 | 18/12 14h50 | 2 | Calcul et affichage du prix de chaque nuit (R6) | `2d103f9` | `curl` Ylang du 14 au 19 juillet : 144 000, 180 000, 216 000, 216 000 et 180 000 Ar ; `php -r` : 1,5 Ar arrondi à 2 Ar | Saison, vendredi/samedi et arrondi demi-supérieur vérifiés |
+| 13 | 18/12 15h00 | 2 | Fonction de calcul du séjour minimal (R7) | `5a82291` | Non exécuté | Renvoie 5 nuits pour Noël, sinon 3 en haute saison, sinon 1 |
+| 14 | 18/12 15h09 | 2 | Intégration du minimum de séjour R7 dans `/devis` | `642dddf` | `curl` : Vanille, 24–27 décembre 2027 (3 nuits) → refus, 5 nuits minimum | Vérifié avec la commande `curl` |
 
 ## Relectures croisées
 
@@ -38,6 +46,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | `9f10634` |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |

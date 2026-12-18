@@ -8,6 +8,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\FunctionBase;
+use Bungalows\Tarification;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -75,9 +76,10 @@ Flight::route('POST /devis', function (): void {
         $saisie['adultes']
     );
 
-    $capacite = FunctionAcc::capaciteDuBungalow($saisie['id_bungalow']);
+    $capacite = FunctionBase::capaciteDuBungalow($saisie['id_bungalow']);
+    $prixBase = FunctionBase::prixBaseDuBungalow($saisie['id_bungalow']);
 
-    if ($capacite === null) {
+    if ($capacite === null || $prixBase === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
     } else {
         $refus = array_merge(
@@ -99,6 +101,12 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
+    $nombreNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+    $nuitsMinimum = Tarification::nuitsMinimum($saisie['arrivee'], $saisie['depart']);
+    $refusR7 = $nombreNuits < $nuitsMinimum
+        ? [sprintf('Séjour trop court : %d nuits minimum sont requises.', $nuitsMinimum)]
+        : [];
+
     $db = Base::ouvrir();
     $fonctions = new FunctionBase($db);
 
@@ -112,28 +120,54 @@ Flight::route('POST /devis', function (): void {
         fn(array $fermeture): bool => (int) $fermeture['id_bungalow'] === $saisie['id_bungalow']
     ));
 
-    $reservationDisponible = Dates::chevauchement(
+    $reservationDisponible = Validation::chevauchement(
         $reservations,
         $saisie['arrivee'],
         $saisie['depart']
     );
-    $fermetureDisponible = Dates::fermetureDisponible(
+    $fermetureDisponible = Validation::fermetureDisponible(
         $fermetures,
         $saisie['arrivee'],
         $saisie['depart']
     );
 
+    $refus = $refusR7;
+    if (!$reservationDisponible) {
+        $refus[] = 'Le bungalow est déjà réservé pour au moins une nuit du séjour.';
+    }
+    if (!$fermetureDisponible) {
+        $refus[] = 'Une fermeture couvre au moins une nuit du séjour.';
+    }
+
+    if ($refus !== []) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $refus],
+        ]);
+        return;
+    }
+
+    $prixParNuit = Tarification::prixParNuit(
+        $prixBase,
+        $saisie['arrivee'],
+        $saisie['depart']
+    );
+    $detail = [];
+    foreach ($prixParNuit as $nuit => $prix) {
+        $detail[] = [$nuit, $prix];
+    }
+
     page([
         'saisie' => $saisie,
         'jour' => $jour,
-        'message' => ['type' => 'ok', 'texte' => 'Dates, durée, adultes et capacité valides (R1, R3, R4).'],
         'resultat' => [
             'erreurs' => [],
             'lignes' => [
                 ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
                 ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],
             ],
-            'detail' => [],
+            'detail' => $detail,
             'reservable' => $reservationDisponible && $fermetureDisponible,
         ],
     ]);
