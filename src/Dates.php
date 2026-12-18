@@ -73,4 +73,27 @@ final class Dates
 
         return true;
     }
+
+    /**
+     * Vérifie qu'un séjour ne tombe dans aucune période de fermeture.
+     * Retourne false si le séjour partage au moins une nuit avec une fermeture.
+     *
+     * @param list<array<string, mixed>> $fermetures
+     */
+    public static function fermetureDisponible(
+        array $fermetures,
+        string $dateArrivee,
+        string $dateDepart
+    ): bool {
+        foreach ($fermetures as $fermeture) {
+            $debut = (string) ($fermeture['debut'] ?? '');
+            $fin = (string) ($fermeture['fin'] ?? '');
+
+            if ($dateArrivee < $fin && $debut < $dateDepart) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

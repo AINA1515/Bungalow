@@ -33,4 +33,21 @@ final class FunctionBase
 
         return $requete->fetchAll();
     }
+
+    /**
+     * Retourne la liste des périodes de fermeture des bungalows.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function listeFermetures(): array
+    {
+        $requete = $this->db->query(
+            'SELECT f.*, b.nom AS bungalow
+             FROM fermeture f
+             JOIN bungalow b ON b.id = f.id_bungalow
+             ORDER BY f.debut, f.id'
+        );
+
+        return $requete->fetchAll();
+    }
 }
