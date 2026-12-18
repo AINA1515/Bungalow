@@ -167,4 +167,40 @@ final class FunctionBase
             throw $exception;
         }
     }
+    /** Retourne une réservation par son identifiant, ou null si elle n'existe pas. */
+    public function reservationParId(int $id): ?array
+    {
+        $requete = $this->db->prepare('SELECT * FROM reservation WHERE id = :id');
+        $requete->execute(['id' => $id]);
+        $reservation = $requete->fetch();
+
+        return $reservation === false ? null : $reservation;
+    }
+
+    /** Enregistre une annulation logique seulement si la réservation est encore confirmée. */
+    public function enregistrerAnnulation(
+        int $id,
+        int $penalite,
+        int $remboursement,
+        string $jour
+    ): bool {
+        $requete = $this->db->prepare(
+            'UPDATE reservation
+             SET statut = :statut,
+                 penalite = :penalite,
+                 remboursement = :remboursement,
+                 annulee_le = :jour
+             WHERE id = :id AND statut = :statut_actuel'
+        );
+        $requete->execute([
+            'statut' => 'ANNULEE',
+            'penalite' => $penalite,
+            'remboursement' => $remboursement,
+            'jour' => $jour,
+            'id' => $id,
+            'statut_actuel' => 'CONFIRMEE',
+        ]);
+
+        return $requete->rowCount() === 1;
+    }
 }

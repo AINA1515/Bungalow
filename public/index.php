@@ -6,6 +6,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Annulation;
 use Bungalows\Dates;
 use Bungalows\FunctionBase;
 use Bungalows\Tarification;
@@ -255,8 +256,32 @@ Flight::route('POST /reserver', function (): void {
     }
 });
 
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /annuler/@id', function (string $id): void {
+    $jour = jourDuFormulaire();
+    $base = new FunctionBase(Base::ouvrir());
+    $annulation = Annulation::traiter($base, (int) $id, $jour);
 
-Flight::route('POST /annuler/@id', fn() => page());
+    if ($annulation['erreurs'] !== []) {
+        page([
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $annulation['erreurs']],
+        ]);
+        return;
+    }
+
+    page([
+        'jour' => $jour,
+        'message' => ['type' => 'ok', 'texte' => 'Annulation enregistrée.'],
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Pénalité (' . $annulation['pourcentage'] . ' %)', (int) $annulation['penalite']],
+                ['Remboursement', (int) $annulation['remboursement']],
+                ['Reste dû', (int) $annulation['reste_du']],
+            ],
+            'detail' => [],
+        ],
+    ]);
+});
 
 Flight::start();
