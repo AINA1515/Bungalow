@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 9 | 18/12 14h24 | 2 | Affichage des coefficients R5 dans `/devis` | `36e1a37` | `curl` du 14 au 16 juillet : libellés des nuits visibles, pourcentages non capturés | Résultat partiel ; relancer avec `grep -A1` |
 | 10 | 18/12 14h38 | 2 | Coefficient week-end (R6) | `20eeed6` | Non exécuté | Retourne 120 le vendredi/samedi et 100 les autres nuits |
 | 11 | 18/12 14h43 | 2 | Fonction de lecture du prix de base du bungalow (R6) | `f9063e1` | Non exécuté | Lecture de `prix_base` avec une requête préparée |
-| 12 | 18/12 14h49 | 2 | Calcul et affichage du prix de chaque nuit (R6) | À compléter après commit | Non exécuté | Combine les coefficients R5/R6, arrondit à l’ariary et affiche le détail par nuit |
+| 12 | 18/12 14h50 | 2 | Calcul et affichage du prix de chaque nuit (R6) | `2d103f9` | Vérifié par `php -r` : 14 juillet 144 000 Ar ; 16–17 juillet 216 000 Ar ; 18 juillet 180 000 Ar ; 1,5 Ar arrondi à 2 Ar | Coefficients semaine/week-end et arrondi demi-supérieur vérifiés |
 
 ## Relectures croisées
 
