@@ -32,7 +32,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 13 | 18/12 15h00 | 2 | Fonction de calcul du séjour minimal (R7) | `5a82291` | Non exécuté | Renvoie 5 nuits pour Noël, sinon 3 en haute saison, sinon 1 |
 | 14 | 18/12 15h09 | 2 | Intégration du minimum de séjour R7 dans `/devis` | `642dddf` | `curl` : Vanille, 24–27 décembre 2027 (3 nuits) → refus, 5 nuits minimum | Vérifié avec la commande `curl` |
 | 15 | 18/12 15h48 | 3 | Fonction de choix du taux de pénalité R13 selon le délai et la haute saison à l'arrivée | `a480318` | Non exécuté | Gère les seuils normaux et doublés de R14 |
-| 16 | 18/12 15h51 | 3 | Calcul de la pénalité, du remboursement et du reste dû (R13) | À compléter après commit | Non exécuté | Arrondit la pénalité à l’ariary avec demi-supérieur |
+| 16 | 18/12 15h52 | 3 | Calcul de la pénalité, du remboursement et du reste dû (R13) | `873115b` | Non exécuté | Arrondit la pénalité à l’ariary avec demi-supérieur |
+| 17 | 18/12 16h02  | 3 | Route d’annulation avec calcul R13/R14 et suppression logique | À compléter après commit | Non exécuté | Vérifie l’existence, le statut, la date et enregistre les montants |
 
 ## Relectures croisées
 

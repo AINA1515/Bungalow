@@ -33,7 +33,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 13 | 15h00 | ChatGPT (Codex) | une petit syntaxe de la Fonction de calcul du séjour minimum R7 | Code proposé,puis modifier | Méthode `Tarification::nuitsMinimum()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation | Non exécuté | `5a82291` |
 | 14 | 15h09 | ChatGPT (Codex) | Intégration de R7 dans la route `/devis` | modifiee | Vérification de la durée minimale et combinaison des refus R7/R2 ajoutées | `curl` : Vanille du 24 au 27 décembre 2027 refusé, minimum de 5 nuits affiché | `642dddf` |
 | 15 | 15h48 | ChatGPT (Codex) | Fonction de choix du taux de pénalité R13 selon le délai et R14 | modifiee | Méthode `Tarification::pourcentagePenalite()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation | Non exécuté | `a480318` |
-| 16 | 15h52 | ChatGPT (Codex) | Calcul R13 de la pénalité, du remboursement et du reste dû | modifiee | Méthode `Tarification::calculerAnnulation()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation | Non exécuté | À compléter après commit |
+| 16 | 15h52 | ChatGPT (Codex) | Calcul R13 de la pénalité, du remboursement et du reste dû | modifiee | Méthode `Tarification::calculerAnnulation()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation | Non exécuté | `873115b` |
+| 17 | 16h02 | ChatGPT (Codex) | Intégration du traitement R13/R14 à `/annuler/@id` | Code proposé puis intégré par moi | Ajout des vérifications et de l’annulation logique avec calcul du remboursement et du reste dû | Non exécuté | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 
