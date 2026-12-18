@@ -2,7 +2,7 @@
 
 **Nom et prénom :** HERIMAHEFASOA Aina Mbolatiana Nasolo
 **Numéro étudiant :** ETU3893
-**Binôme avec :** ANDRIANTSEHENO Anja FamentsoaClaudia (ETU0000)
+**Binôme avec :** ANDRIANTSEHENO Anja Famentsoa Claudia (ETU0000)
 
 ## Mode d'emploi
 
@@ -12,7 +12,7 @@
 4. Validez et poussez le fichier avec le reste (`git push`) : il fait partie du dépôt public.
 
 Messages de commit : une phrase courte en français, à l'infinitif ou au nom. Exemple : `Ajout du contrôle de capacité`.
-
+ 
 ## Journal
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
