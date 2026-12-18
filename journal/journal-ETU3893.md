@@ -25,6 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 14h53 | 2 / R11 | Ajout de la taxe de séjour pour les adultes | `04bec05` | Taxe sur les 7 premières nuits | Les enfants sont exonérés |
 | 7 | 18/12 15h15 | 2 / R12 | Calcul de l'acompte, du sous-total, du net et du total dans `/devis` | `43ac0b5` | Acompte de 30 %, arrondi au millier, et net entier à moins de 7 jours | L'acompte ne dépasse pas le net ; la taxe est ajoutée au total |
 | 8 | 18/12 15h35 | 2 / R5-R12 | Regroupement de la tarification et des remises dans `Tarification.php` après fusion des deux projets | `e412f29` | Vérification de la route `/devis` après fusion | Suppression des doublons et correction des imports |
+| 9 | 18/12 16h01 | 3 / R15 | Ajout de l'enregistrement sécurisé d'une réservation dans une transaction `BEGIN IMMEDIATE` | `81d8a65` | Vérification du chevauchement avant insertion et réservation confirmée | Contrôle, insertion, `COMMIT` et `ROLLBACK` regroupés dans `FunctionBase` |
 
 ## Relectures croisées
 
@@ -41,5 +42,5 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` |9f10634|
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` |96265d8|
 | 3 | `niveau-3` | |
