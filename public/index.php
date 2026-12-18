@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\FunctionAcc;
 use Bungalows\ValidationCapacite;
 use Bungalows\ValidationDates;
 
@@ -67,7 +68,7 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
-    $capacite = Base::capaciteDuBungalow($saisie['id_bungalow']);
+    $capacite = FunctionAcc::capaciteDuBungalow($saisie['id_bungalow']);
 
     if ($capacite === null) {
         page([
