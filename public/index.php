@@ -161,7 +161,6 @@ Flight::route('POST /devis', function (): void {
     page([
         'saisie' => $saisie,
         'jour' => $jour,
-        'message' => ['type' => 'ok', 'texte' => 'Dates, durée, adultes et capacité valides (R1, R3, R4).'],
         'resultat' => [
             'erreurs' => [],
             'lignes' => [
