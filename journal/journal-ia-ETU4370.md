@@ -1,0 +1,37 @@
+# Journal d'usage de l'IA individuel
+
+**Nom et prénom :** ANDRIANTSEHENO Anja Famenontsoa Claudia
+**Numéro étudiant :** ETU4370
+**Binôme avec :** Aina Randrianasolo (ETU3893)
+
+## Règle
+
+L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans ce journal. Vous restez responsable du code livré : vous devez pouvoir l'expliquer et le modifier en séance.
+
+À déclarer : chaque échange qui a influencé le code, les jeux d'essai, la table de décision, les notes ou les réponses aux questions. Une ligne par échange important (pas par message). Si vous n'avez pas utilisé d'IA, écrivez-le en une phrase dans la section « Journal ».
+
+## Mode d'emploi
+
+Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par exemple `journal/journal-ia-ETU1234.md`. Chaque personne du binôme tient son propre fichier. Validez-le et poussez-le avec le reste (`git push`) : il fait partie du dépôt public.
+
+## Journal
+
+| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
+|---|---|---|---|---|---|---|---|
+| 1 | 11h50 | ChatGPT (Codex) | Aide à l'ajout de la route `/devis` pour valider R1 | Code proposé puis gardé | Route intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | `curl` avec `2027-02-30` : refus date invalide affiché | `c6018cf` |
+| 2 | 12h14 | ChatGPT (Codex) | Aide à la création de la fonction de validation de capacité R3 | Code proposé puis gardé | Fonction `ValidationCapacite` intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `03c5022` |
+| 3 | 12h16 | ChatGPT (Codex) | Aide au branchement de la validation R3 dans la route `/devis` | Code proposé puis gardé | Route intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `988139e` |
+| 4 | 12h22 | ChatGPT (Codex) | Aide à l'extraction de la requête SQL de capacité dans une fonction | Code proposé puis gardé | Méthode `Base::capaciteDuBungalow()` intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `988139e` |
+| 5 | 12h43 | ChatGPT (Codex) | Réalisation de la validation R4 et déplacement de `capaciteDuBungalow()` dans `FunctionAcc.php` | Code proposé puis intégré par moi | Fonction R4 et déplacement réalisés dans mon projet avec l'aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `75f911e` |
+| 6 | 12h56 | ChatGPT (Codex) | Branchement du contrôle R4 dans la route `/devis` | Code proposé puis intégré par moi | Contrôle de durée et d'adulte ajouté ; refus R3 et R4 regroupés | `curl` : 31 nuits, 0 adulte/5 enfants → refus durée, adulte et capacité affichés | `fdeb57f` |
+
+## Bilan personnel (trois à cinq lignes)
+
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
+2. Une chose comprise grâce à elle :
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+
+## Déclaration
+
+- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [ ] Je peux expliquer l'ensemble du code livré.

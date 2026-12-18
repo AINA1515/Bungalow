@@ -5,6 +5,10 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\FunctionAcc;
+use Bungalows\ValidationCapacite;
+use Bungalows\ValidationDates;
+use Bungalows\ValidationSejour;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -51,9 +55,57 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+Flight::route('POST /devis', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $refus = ValidationDates::verifier($saisie['arrivee'], $saisie['depart'], $jour);
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
+    if ($refus !== []) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $refus],
+        ]);
+        return;
+    }
+
+    $refus = ValidationSejour::verifier(
+        $saisie['arrivee'],
+        $saisie['depart'],
+        $saisie['adultes']
+    );
+
+    $capacite = FunctionAcc::capaciteDuBungalow($saisie['id_bungalow']);
+
+    if ($capacite === null) {
+        $refus[] = 'Le bungalow sélectionné n’existe pas.';
+    } else {
+        $refus = array_merge(
+            $refus,
+            ValidationCapacite::verifier(
+                $saisie['adultes'],
+                $saisie['enfants'],
+                $capacite
+            )
+        );
+    }
+
+    if ($refus !== []) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $refus],
+        ]);
+        return;
+    }
+
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'message' => ['type' => 'ok', 'texte' => 'Dates, durée, adultes et capacité valides (R1, R3, R4).'],
+    ]);
+});
+// Routes à ajouter ensuite (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
