@@ -18,11 +18,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 11h50 | ChatGPT (Codex) | Aide sur la syntaxe de la route `/devis` dans `public/index.php` | Gardée | Syntaxe de la route intégrée dans `index.php` | `curl` avec `2027-02-30` : refus date invalide affiché | `a39eb52` |
-| 2 | 12h14 | ChatGPT (Codex) | Création de la fonction de validation de capacité R3 | Gardée | Fonction `ValidationCapacite` ajoutée dans `src/` | Non exécuté | `03c5022` |
-| 3 | 12h16 | ChatGPT (Codex) | Branchement de la validation R3 dans la route `/devis` | Gardée | Recherche de la capacité du bungalow et affichage du refus R3 | Non exécuté | À compléter après commit |
-| 4 | 12h17 | ChatGPT (Codex) | Extraction de la requête SQL de capacité dans une fonction | Gardée | Ajout de `Base::capaciteDuBungalow()` et appel depuis la route | Non exécuté | À compléter après commit |
+| 1 | 11h50 | ChatGPT (Codex) | Aide à l'ajout de la route `/devis` pour valider R1 | Code proposé puis gardé | Route intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | `curl` avec `2027-02-30` : refus date invalide affiché | `c6018cf` |
+| 2 | 12h14 | ChatGPT (Codex) | Aide à la création de la fonction de validation de capacité R3 | Code proposé puis gardé | Fonction `ValidationCapacite` intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `03c5022` |
+| 3 | 12h16 | ChatGPT (Codex) | Aide au branchement de la validation R3 dans la route `/devis` | Code proposé puis gardé | Route intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `988139e` |
+| 4 | 12h22 | ChatGPT (Codex) | Aide à l'extraction de la requête SQL de capacité dans une fonction | Code proposé puis gardé | Méthode `Base::capaciteDuBungalow()` intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `988139e` |
 
 ## Bilan personnel (trois à cinq lignes)
 
