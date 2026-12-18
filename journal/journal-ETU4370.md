@@ -17,7 +17,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 11h50 | 1 | Validation des dates (R1) | `11bead8` | `2027-02-30` : refus date invalide | Vérifié avec un POST `/devis` |
 | 2 | 18/12 11h55 | 1 | Route de devis pour la validation R1 | `c6018cf` | `curl` avec `2027-02-30` : refus affiché | Affichage du refus dans la page |
 | 3 | | | | | | |
