@@ -101,6 +101,12 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
+    $nombreNuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+    $nuitsMinimum = Tarification::nuitsMinimum($saisie['arrivee'], $saisie['depart']);
+    $refusR7 = $nombreNuits < $nuitsMinimum
+        ? [sprintf('Séjour trop court : %d nuits minimum sont requises.', $nuitsMinimum)]
+        : [];
+
     $db = Base::ouvrir();
     $fonctions = new FunctionBase($db);
 
@@ -124,6 +130,23 @@ Flight::route('POST /devis', function (): void {
         $saisie['arrivee'],
         $saisie['depart']
     );
+
+    $refus = $refusR7;
+    if (!$reservationDisponible) {
+        $refus[] = 'Le bungalow est déjà réservé pour au moins une nuit du séjour.';
+    }
+    if (!$fermetureDisponible) {
+        $refus[] = 'Une fermeture couvre au moins une nuit du séjour.';
+    }
+
+    if ($refus !== []) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $refus],
+        ]);
+        return;
+    }
 
     $prixParNuit = Tarification::prixParNuit(
         $prixBase,
