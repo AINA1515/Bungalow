@@ -2,7 +2,7 @@
 
 **Nom et prénom :** HERIMAHEFASOA Aina Mbolatiana Nasolo
 **Numéro étudiant :** ETU3893
-**Binôme avec :** ANDRIANTSEHENO Anja Famentsoa Claudia (ETU0000)
+**Binôme avec :** ANDRIANTSEHENO Anja Famentsoa Claudia (ETU4370)
 
 ## Mode d'emploi
 

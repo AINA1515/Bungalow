@@ -2,7 +2,7 @@
 
 **Nom et prénom :** HERIMAHEFASOA Aina Mbolatiana Nasolo
 **Numéro étudiant :** ETU3893
-**Binôme avec :** ANDRIANTSEHENO Anja Famentsoa Claudia (ETU0000)
+**Binôme avec :** ANDRIANTSEHENO Anja Famentsoa Claudia (ETU4370)
 
 ## Règle
 
@@ -31,5 +31,5 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Déclaration
 
-- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [x] Je peux expliquer l'ensemble du code livré.
+- [] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [] Je peux expliquer l'ensemble du code livré.
