@@ -2,7 +2,7 @@
 
 **Nom et prénom :** HERIMAHEFASOA Aina Mbolatiana Nasolo
 **Numéro étudiant :** ETU3893
-**Binôme avec :** ANDRIANTSEHENO Anja Famentsoa Claudia (ETU0000)
+**Binôme avec :** ANDRIANTSEHENO Anja Famentsoa Claudia (ETU4370)
 
 ## Mode d'emploi
 
@@ -17,10 +17,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 12h42 | 1 | Ajout du contrôle de chevauchement et de la première lecture des réservations | `8aa24ab` | Comparaison de périodes avec départ et arrivée le même jour | Bornes arrivée incluse / départ exclu |
+| 2 | 18/12 12h54 | 1 | Ajout de la lecture des fermetures et du contrôle de disponibilité | `3c17569` | Fermeture Vanille du 01/03 au 08/03/2027 | Une arrivée le 08/03 reste possible |
+| 3 | 18/12 13h00 | 1 | Appel des contrôles dans la route `/devis` et affichage du résultat | `b41b537` | Baobab et Vanille avec périodes réservées ou fermées | Filtrage par bungalow ajouté |
+| 4 | 18/12 13h21 | 1 | Correction du nom du fichier de la classe `FunctionBase` | `0f0c129` | Chargement de la classe sans erreur d'autoload | Respect de la casse PSR-4 |
 
 ## Relectures croisées
 

@@ -2,7 +2,7 @@
 
 **Nom et prénom :** ANDRIANTSEHENO Anja Famenontsoa Claudia
 **Numéro étudiant :** ETU4370
-**Binôme avec :** Aina Randrianasolo (ETU3893)
+**Binôme avec :**  HERIMAHEFASOA Aina Mbolatiana Nasolo (ETU3893)
 
 ## Règle
 
