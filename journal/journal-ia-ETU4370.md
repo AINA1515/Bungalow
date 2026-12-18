@@ -27,7 +27,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 7 | 14h10 | ChatGPT (Codex) | Aide à la méthode du coefficient saisonnier R5 | Code proposé puis intégré par moi | Méthode `Tarification::coefficientSaison()` intégrée avec l'aide de ChatGPT sur la logique et la syntaxe | Non exécuté | `470579c` |
 | 8 | 14h17 | ChatGPT (Codex) | Aide au calcul du coefficient R5 pour chaque nuit du séjour | Code proposé puis intégré et commité par moi | Méthode `Tarification::coefficientsParNuit()` ajoutée au projet ; aide de ChatGPT sur l'implémentation et la syntaxe | Non exécuté | `e3813ee` |
 | 9 | 14h24 | ChatGPT (Codex) | une petit syntaxe pendant la  Branchement des coefficients saisonniers R5 à la route `/devis` pour les vérifier | Code proposé puis intégré par moi |  une petit syntaxe pendant la Coefficients affichés nuit par nuit ; références corrigées vers `Validation` et `FunctionBase` | `curl` : libellés des nuits visibles ; pourcentages non capturés par le `grep` utilisé | `36e1a37` |
-| 10 | 14h38 | ChatGPT (Codex) | syntaxe du coefficient week-end R6 | Code proposé, à relire avant commit | Méthode `Tarification::coefficientWeekend()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | À compléter après commit |
+| 10 | 14h38 | ChatGPT (Codex) | syntaxe du coefficient week-end R6 | Code proposé, à relire avant commit | Méthode `Tarification::coefficientWeekend()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `20eeed6` |
 
 ## Bilan personnel (trois à cinq lignes)
 

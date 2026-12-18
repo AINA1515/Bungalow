@@ -69,4 +69,30 @@ final class Tarification
 
         return in_array((int) $date->format('N'), [5, 6], true) ? 120 : 100;
     }
+
+    /** Calcule le prix d'une nuit avec R5 et R6, arrondi à l'ariary le plus proche. */
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $prix = $prixBase
+            * self::coefficientSaison($nuit)
+            * self::coefficientWeekend($nuit)
+            / 10000;
+
+        return (int) round($prix, 0, PHP_ROUND_HALF_UP);
+    }
+
+    /**
+     * Retourne le prix de chaque nuit, de l'arrivée incluse au départ exclu.
+     *
+     * @return array<string, int> Dates des nuits associées à leur prix en ariary.
+     */
+    public static function prixParNuit(int $prixBase, string $arrivee, string $depart): array
+    {
+        $prixParNuit = [];
+        foreach (self::coefficientsParNuit($arrivee, $depart) as $nuit => $_coefficientSaison) {
+            $prixParNuit[$nuit] = self::prixNuit($prixBase, $nuit);
+        }
+
+        return $prixParNuit;
+    }
 }

@@ -77,8 +77,9 @@ Flight::route('POST /devis', function (): void {
     );
 
     $capacite = FunctionBase::capaciteDuBungalow($saisie['id_bungalow']);
+    $prixBase = FunctionBase::prixBaseDuBungalow($saisie['id_bungalow']);
 
-    if ($capacite === null) {
+    if ($capacite === null || $prixBase === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
     } else {
         $refus = array_merge(
@@ -124,13 +125,14 @@ Flight::route('POST /devis', function (): void {
         $saisie['depart']
     );
 
-    $coefficientsSaison = Tarification::coefficientsParNuit(
+    $prixParNuit = Tarification::prixParNuit(
+        $prixBase,
         $saisie['arrivee'],
         $saisie['depart']
     );
-    $lignesSaison = [];
-    foreach ($coefficientsSaison as $nuit => $coefficient) {
-        $lignesSaison[] = ['Saison de la nuit ' . $nuit, $coefficient . ' %'];
+    $detail = [];
+    foreach ($prixParNuit as $nuit => $prix) {
+        $detail[] = [$nuit, $prix];
     }
 
     page([
@@ -139,11 +141,11 @@ Flight::route('POST /devis', function (): void {
         'message' => ['type' => 'ok', 'texte' => 'Dates, durée, adultes et capacité valides (R1, R3, R4).'],
         'resultat' => [
             'erreurs' => [],
-            'lignes' => array_merge($lignesSaison, [
+            'lignes' => [
                 ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
                 ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],
-            ]),
-            'detail' => [],
+            ],
+            'detail' => $detail,
             'reservable' => $reservationDisponible && $fermetureDisponible,
         ],
     ]);
