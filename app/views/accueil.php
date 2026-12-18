@@ -184,6 +184,9 @@ $s = $saisie;
               <input type="hidden" name="<?= $c ?>" value="<?= $e($s[$c] ?? '') ?>">
             <?php endforeach; ?>
             <input type="hidden" name="jour" value="<?= $e($jour) ?>">
+            <input type="hidden" name="net" value="<?= $e($resultat['net'] ?? 0) ?>">
+            <input type="hidden" name="taxe" value="<?= $e($resultat['taxe'] ?? 0) ?>">
+            <input type="hidden" name="acompte" value="<?= $e($resultat['acompte'] ?? 0) ?>">
             <button class="vert" type="submit">Réserver et verser l'acompte</button>
           </form>
         <?php endif; ?>

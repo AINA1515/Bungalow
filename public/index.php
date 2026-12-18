@@ -202,12 +202,58 @@ Flight::route('POST /devis', function (): void {
             ],
             'detail' => $detail,
             'reservable' => $reservationDisponible && $fermetureDisponible,
+            'net' => $net,
+            'taxe' => $taxeSejour,
+            'acompte' => $acompte,
         ],
     ]);
 });
 //   POST /reserver       enregistre la réservation
 
-Flight::route('POST /reserver', fn() => page());
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+    $fonctions = new FunctionBase($db);
+
+    $refus = Validation::dates($saisie['arrivee'], $saisie['depart'], $jour);
+    if ($refus === []) {
+        $refus = Validation::sejour($saisie['arrivee'], $saisie['depart'], $saisie['adultes']);
+        $capacite = $fonctions->capaciteDuBungalow($saisie['id_bungalow']);
+        if ($capacite === null) {
+            $refus[] = 'Le bungalow sélectionné n’existe pas.';
+        } else {
+            $refus = array_merge(
+                $refus,
+                Validation::capacite($saisie['adultes'], $saisie['enfants'], $capacite)
+            );
+        }
+
+        $nuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+        $minimum = Tarification::nuitsMinimum($saisie['arrivee'], $saisie['depart']);
+        if ($nuits < $minimum) {
+            $refus[] = sprintf('Séjour trop court : %d nuits minimum sont requises.', $minimum);
+        }
+    }
+
+    if ($refus !== []) {
+        page(['saisie' => $saisie, 'jour' => $jour, 'resultat' => ['erreurs' => $refus]]);
+        return;
+    }
+
+    try {
+        $id = $fonctions->enregistrerReservation([
+            ...$saisie,
+            'net' => (int) Flight::request()->data->net,
+            'taxe' => (int) Flight::request()->data->taxe,
+            'verse' => (int) Flight::request()->data->acompte,
+            'cree_le' => $jour,
+        ]);
+        page(['message' => ['type' => 'ok', 'texte' => 'Réservation enregistrée (n° ' . $id . ').']]);
+    } catch (RuntimeException $exception) {
+        page(['saisie' => $saisie, 'jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => $exception->getMessage()]]);
+    }
+});
 
 //   POST /annuler/@id    annule une réservation
 

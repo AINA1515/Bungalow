@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bungalows;
 
 use PDO;
+use RuntimeException;
 
 /** Fonctions d'accès aux données de l'application. */
 final class FunctionBase
@@ -89,5 +90,81 @@ final class FunctionBase
         ]);
 
         return (int) $requete->fetchColumn();
+    }
+
+    /**
+     * Enregistre une réservation avec vérification et insertion dans la même transaction.
+     *
+     * @param array<string, int|string> $reservation
+     */
+    public function enregistrerReservation(array $reservation): int
+    {
+        $this->db->exec('BEGIN IMMEDIATE');
+
+        try {
+            $parametres = [
+                'id_bungalow' => (int) $reservation['id_bungalow'],
+                'arrivee' => (string) $reservation['arrivee'],
+                'depart' => (string) $reservation['depart'],
+            ];
+
+            $requete = $this->db->prepare(
+                "SELECT COUNT(*) FROM reservation
+                 WHERE id_bungalow = :id_bungalow
+                   AND statut = 'CONFIRMEE'
+                   AND arrivee < :depart
+                   AND depart > :arrivee"
+            );
+            $requete->execute($parametres);
+            if ((int) $requete->fetchColumn() > 0) {
+                throw new RuntimeException('Le bungalow est déjà réservé pour au moins une nuit du séjour.');
+            }
+
+            $requete = $this->db->prepare(
+                'SELECT COUNT(*) FROM fermeture
+                 WHERE id_bungalow = :id_bungalow
+                   AND debut < :depart
+                   AND fin > :arrivee'
+            );
+            $requete->execute($parametres);
+            if ((int) $requete->fetchColumn() > 0) {
+                throw new RuntimeException('Une fermeture couvre au moins une nuit du séjour.');
+            }
+
+            $requete = $this->db->prepare(
+                'INSERT INTO reservation
+                 (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants,
+                  statut, net, taxe, verse, cree_le)
+                 VALUES
+                 (:id_bungalow, :nom_client, :email, :arrivee, :depart, :adultes, :enfants,
+                  \'CONFIRMEE\', :net, :taxe, :verse, :cree_le)'
+            );
+            $requete->execute([
+                'id_bungalow' => (int) $reservation['id_bungalow'],
+                'nom_client' => (string) $reservation['nom_client'],
+                'email' => (string) $reservation['email'],
+                'arrivee' => (string) $reservation['arrivee'],
+                'depart' => (string) $reservation['depart'],
+                'adultes' => (int) $reservation['adultes'],
+                'enfants' => (int) $reservation['enfants'],
+                'net' => (int) $reservation['net'],
+                'taxe' => (int) $reservation['taxe'],
+                'verse' => (int) $reservation['verse'],
+                'cree_le' => (string) $reservation['cree_le'],
+            ]);
+
+            $id = (int) $this->db->lastInsertId();
+            // BEGIN IMMEDIATE a été lancé manuellement : on termine aussi
+            // la transaction SQLite manuellement.
+            $this->db->exec('COMMIT');
+            return $id;
+        } catch (\Throwable $exception) {
+            try {
+                $this->db->exec('ROLLBACK');
+            } catch (\Throwable $rollbackException) {
+                // La transaction peut déjà avoir été fermée par SQLite.
+            }
+            throw $exception;
+        }
     }
 }
