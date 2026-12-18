@@ -75,7 +75,9 @@ Flight::route('POST /devis', function (): void {
         $saisie['adultes']
     );
 
-    $capacite = FunctionAcc::capaciteDuBungalow($saisie['id_bungalow']);
+    $db = Base::ouvrir();
+    $fonctions = new FunctionBase($db);
+    $capacite = $fonctions->capaciteDuBungalow($saisie['id_bungalow']);
 
     if ($capacite === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
@@ -99,9 +101,6 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
-    $db = Base::ouvrir();
-    $fonctions = new FunctionBase($db);
-
     // On ne compare que les réservations et fermetures du bungalow demandé.
     $reservations = array_values(array_filter(
         $fonctions->listeReservations(),
@@ -112,12 +111,12 @@ Flight::route('POST /devis', function (): void {
         fn(array $fermeture): bool => (int) $fermeture['id_bungalow'] === $saisie['id_bungalow']
     ));
 
-    $reservationDisponible = Dates::chevauchement(
+    $reservationDisponible = Validation::chevauchement(
         $reservations,
         $saisie['arrivee'],
         $saisie['depart']
     );
-    $fermetureDisponible = Dates::fermetureDisponible(
+    $fermetureDisponible = Validation::fermetureDisponible(
         $fermetures,
         $saisie['arrivee'],
         $saisie['depart']

@@ -52,10 +52,9 @@ final class FunctionBase
     }
 
     /** Retourne la capacité du bungalow, ou null si son identifiant n'existe pas. */
-    public static function capaciteDuBungalow(int $id): ?int
+    public function capaciteDuBungalow(int $id): ?int
     {
-        $db = Base::ouvrir();
-        $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $requete = $this->db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
         $requete->execute(['id' => $id]);
         $capacite = $requete->fetchColumn();
 
