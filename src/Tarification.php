@@ -95,4 +95,24 @@ final class Tarification
 
         return $prixParNuit;
     }
+
+    /** Retourne le minimum R7 : 5 nuits pour Noël, sinon 3 en haute saison, sinon 1. */
+    public static function nuitsMinimum(string $arrivee, string $depart): int
+    {
+        $hauteSaison = false;
+
+        foreach (self::coefficientsParNuit($arrivee, $depart) as $nuit => $coefficientSaison) {
+            $jourMois = substr($nuit, 5, 5);
+
+            if ($jourMois >= '12-24' || $jourMois <= '01-01') {
+                return 5;
+            }
+
+            if ($coefficientSaison === 150) {
+                $hauteSaison = true;
+            }
+        }
+
+        return $hauteSaison ? 3 : 1;
+    }
 }

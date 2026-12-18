@@ -30,6 +30,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 10 | 14h38 | ChatGPT (Codex) | syntaxe du coefficient week-end R6 | Code proposé, à relire avant commit | Méthode `Tarification::coefficientWeekend()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `20eeed6` |
 | 11 | 14h43 | ChatGPT (Codex) | Fonction de lecture de `prix_base` pour R6 | Code proposé puis intégré par moi | Méthode `FunctionBase::prixBaseDuBungalow()` ajoutée | Non exécuté | `f9063e1` |
 | 12 | 14h46 | ChatGPT (Codex) | Calcul du prix par nuit avec coefficients R5/R6 et arrondi | Code proposé puis intégré par moi | Prix calculés et affichés nuit par nuit | `curl` Ylang du 14 au 19 juillet : montants attendus affichés ; `php -r` confirme l'arrondi de 1,5 à 2 Ar | `2d103f9` |
+| 13 | 15h00 | ChatGPT (Codex) | une petit syntaxe de la Fonction de calcul du séjour minimum R7 | Code proposé, à relire avant commit | Méthode `Tarification::nuitsMinimum()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation | Non exécuté | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 
