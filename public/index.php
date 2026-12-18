@@ -9,6 +9,7 @@ use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\FunctionBase;
 use Bungalows\Tarification;
+use Bungalows\Reduction;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -78,6 +79,42 @@ Flight::route('POST /devis', function (): void {
 
     $capacite = FunctionBase::capaciteDuBungalow($saisie['id_bungalow']);
     $prixBase = FunctionBase::prixBaseDuBungalow($saisie['id_bungalow']);
+    $nuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+    $pourcentageReduction = Reduction::longueDuree($nuits);
+
+    $db = Base::ouvrir();
+    $fonctions = new FunctionBase($db);
+    $capacite = $fonctions->capaciteDuBungalow($saisie['id_bungalow']);
+    $sejoursTermines = $fonctions->nombreSejoursTermines($saisie['email'], $jour);
+    $hauteSaison = Reduction::contientHauteSaison($saisie['arrivee'], $saisie['depart']);
+    $pourcentageFidelite = Reduction::fidelite($sejoursTermines, $hauteSaison);
+    // Les remises ne se cumulent pas : on retient la plus élevée.
+    $pourcentageApplique = max($pourcentageReduction, $pourcentageFidelite);
+    $prixApresReduction = intdiv(
+        Reduction::$base * (100 - $pourcentageApplique),
+        100
+    );
+    $sousTotal = Reduction::$base * $nuits;
+    $net = $prixApresReduction * $nuits;
+    $joursAvantArrivee = Dates::ecartJours($jour, $saisie['arrivee']);
+    if ($joursAvantArrivee < 7) {
+        $acompte = $net;
+    } else {
+        $acompte = min(
+            $net,
+            intdiv(
+                $net * Reduction::$acomptePourcentage + 999,
+                100
+            )
+        );
+        $acompte = intdiv($acompte + 999, 1000) * 1000;
+        $acompte = min($acompte, $net);
+    }
+    $nuitsTaxees = min($nuits, 7);
+    $taxeSejour = $saisie['adultes']
+        * $nuitsTaxees
+        * Reduction::$taxeParAdulteParNuit;
+    $total = $net + $taxeSejour;
 
     if ($capacite === null || $prixBase === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
@@ -164,6 +201,16 @@ Flight::route('POST /devis', function (): void {
         'resultat' => [
             'erreurs' => [],
             'lignes' => [
+                ['Nombre de nuits', (string) $nuits],
+                ['Remise longue durée', $pourcentageReduction . ' %'],
+                ['Séjours terminés du client', (string) $sejoursTermines],
+                ['Remise fidélité', $pourcentageFidelite . ' %'],
+                ['Remise appliquée', $pourcentageApplique . ' %'],
+                ['Sous-total', $sousTotal . ' Ar'],
+                ['Net hors taxe', $net . ' Ar'],
+                ['Taxe de séjour', $taxeSejour . ' Ar'],
+                ['Total', $total . ' Ar'],
+                ['Acompte', $acompte . ' Ar'],
                 ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
                 ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],
             ],

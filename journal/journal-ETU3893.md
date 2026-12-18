@@ -15,12 +15,15 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
  
 ## Journal
 
-| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
+| N° | Date et heure | Niveau / R | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18/12 12h42 | 1 | Ajout du contrôle de chevauchement et de la première lecture des réservations | `8aa24ab` | Comparaison de périodes avec départ et arrivée le même jour | Bornes arrivée incluse / départ exclu |
-| 2 | 18/12 12h54 | 1 | Ajout de la lecture des fermetures et du contrôle de disponibilité | `3c17569` | Fermeture Vanille du 01/03 au 08/03/2027 | Une arrivée le 08/03 reste possible |
-| 3 | 18/12 13h00 | 1 | Appel des contrôles dans la route `/devis` et affichage du résultat | `b41b537` | Baobab et Vanille avec périodes réservées ou fermées | Filtrage par bungalow ajouté |
-| 4 | 18/12 13h21 | 1 | Correction du nom du fichier de la classe `FunctionBase` | `0f0c129` | Chargement de la classe sans erreur d'autoload | Respect de la casse PSR-4 |
+| 1 | 18/12 12h42 | 1 / R2 | Ajout du contrôle de chevauchement et de la première lecture des réservations | `8aa24ab` | Départ et nouvelle arrivée le même jour | Bornes arrivée incluse / départ exclu |
+| 2 | 18/12 12h54 | 1 / R2 | Ajout de la lecture des fermetures et du contrôle de disponibilité | `3c17569` | Fermeture Vanille du 01/03 au 08/03/2027 | Une arrivée le 08/03 reste possible |
+| 3 | 18/12 13h00 | 1 / R2 | Appel des contrôles dans la route `/devis` | `b41b537` | Baobab et Vanille avec périodes réservées ou fermées | Filtrage par bungalow ajouté |
+| 4 | 18/12 14h33 | 2 / R8 | Calcul de la remise longue durée | `b3f4085` | 7 nuits : 10 %, 14 nuits : 15 % | La remise est appliquée au prix de test |
+| 5 | 18/12 14h44 | 2 / R9 | Calcul de la remise fidélité | `2de06b2` | Client avec 2 ou 5 séjours terminés | La haute saison désactive la remise fidélité |
+| 6 | 18/12 14h53 | 2 / R11 | Ajout de la taxe de séjour pour les adultes | `04bec05` | Taxe sur les 7 premières nuits | Les enfants sont exonérés |
+| 7 | 18/12 15h15 | 2 / R12 | Calcul de l'acompte, du sous-total, du net et du total dans `/devis` | `43ac0b5` | Acompte de 30 %, arrondi au millier, et net entier à moins de 7 jours | L'acompte ne dépasse pas le net ; la taxe est ajoutée au total |
 
 ## Relectures croisées
 
