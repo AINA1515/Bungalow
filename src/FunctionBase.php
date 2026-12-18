@@ -62,10 +62,9 @@ final class FunctionBase
     }
 
     /** Retourne le prix de base du bungalow, ou null si son identifiant n'existe pas. */
-    public static function prixBaseDuBungalow(int $id): ?int
+    public function prixBaseDuBungalow(int $id): ?int
     {
-        $db = Base::ouvrir();
-        $requete = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
+        $requete = $this->db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');
         $requete->execute(['id' => $id]);
         $prixBase = $requete->fetchColumn();
 

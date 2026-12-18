@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Bungalows;
@@ -8,6 +9,11 @@ use InvalidArgumentException;
 /** Calcul des coefficients saisonniers utilisés pour le prix des nuits. */
 final class Tarification
 {
+    /** Valeurs de tarification utilisées par le devis. */
+    public static int $base = 180000;
+    public static int $taxeParAdulteParNuit = 2000;
+    public static int $acomptePourcentage = 30;
+
     /** Retourne le coefficient R5 (100, 120 ou 150) pour la date d'une nuit. */
     public static function coefficientSaison(string $nuit): int
     {
@@ -114,5 +120,41 @@ final class Tarification
         }
 
         return $hauteSaison ? 3 : 1;
+    }
+
+    /** Retourne la remise longue durée. */
+    public static function longueDuree(int $nuits): int
+    {
+        if ($nuits >= 14) {
+            return 15;
+        }
+
+        return $nuits >= 7 ? 10 : 0;
+    }
+
+    /** Retourne la remise fidélité, désactivée en haute saison. */
+    public static function fidelite(int $sejoursTermines, bool $hauteSaison): int
+    {
+        if ($hauteSaison) {
+            return 0;
+        }
+
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+
+        return $sejoursTermines >= 2 ? 5 : 0;
+    }
+
+    /** Vérifie si au moins une nuit est en haute saison. */
+    public static function contientHauteSaison(string $arrivee, string $depart): bool
+    {
+        foreach (self::coefficientsParNuit($arrivee, $depart) as $coefficient) {
+            if ($coefficient === 150) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

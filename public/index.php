@@ -9,7 +9,6 @@ use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\FunctionBase;
 use Bungalows\Tarification;
-use Bungalows\Reduction;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -58,6 +57,10 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn() => page());
 Flight::route('POST /devis', function (): void {
+
+    $db = Base::ouvrir();
+    $fonctions = new FunctionBase($db);
+
     $saisie = demande();
     $jour = jourDuFormulaire();
     $refus = Validation::dates($saisie['arrivee'], $saisie['depart'], $jour);
@@ -77,44 +80,13 @@ Flight::route('POST /devis', function (): void {
         $saisie['adultes']
     );
 
-    $capacite = FunctionBase::capaciteDuBungalow($saisie['id_bungalow']);
-    $prixBase = FunctionBase::prixBaseDuBungalow($saisie['id_bungalow']);
-    $nuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
-    $pourcentageReduction = Reduction::longueDuree($nuits);
-
-    $db = Base::ouvrir();
-    $fonctions = new FunctionBase($db);
     $capacite = $fonctions->capaciteDuBungalow($saisie['id_bungalow']);
+    $prixBase = $fonctions->prixBaseDuBungalow($saisie['id_bungalow']);
+    $nuits = Dates::ecartJours($saisie['arrivee'], $saisie['depart']);
+    $pourcentageReduction = Tarification::longueDuree($nuits);
     $sejoursTermines = $fonctions->nombreSejoursTermines($saisie['email'], $jour);
-    $hauteSaison = Reduction::contientHauteSaison($saisie['arrivee'], $saisie['depart']);
-    $pourcentageFidelite = Reduction::fidelite($sejoursTermines, $hauteSaison);
-    // Les remises ne se cumulent pas : on retient la plus élevée.
-    $pourcentageApplique = max($pourcentageReduction, $pourcentageFidelite);
-    $prixApresReduction = intdiv(
-        Reduction::$base * (100 - $pourcentageApplique),
-        100
-    );
-    $sousTotal = Reduction::$base * $nuits;
-    $net = $prixApresReduction * $nuits;
-    $joursAvantArrivee = Dates::ecartJours($jour, $saisie['arrivee']);
-    if ($joursAvantArrivee < 7) {
-        $acompte = $net;
-    } else {
-        $acompte = min(
-            $net,
-            intdiv(
-                $net * Reduction::$acomptePourcentage + 999,
-                100
-            )
-        );
-        $acompte = intdiv($acompte + 999, 1000) * 1000;
-        $acompte = min($acompte, $net);
-    }
-    $nuitsTaxees = min($nuits, 7);
-    $taxeSejour = $saisie['adultes']
-        * $nuitsTaxees
-        * Reduction::$taxeParAdulteParNuit;
-    $total = $net + $taxeSejour;
+    $hauteSaison = Tarification::contientHauteSaison($saisie['arrivee'], $saisie['depart']);
+    $pourcentageFidelite = Tarification::fidelite($sejoursTermines, $hauteSaison);
 
     if ($capacite === null || $prixBase === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
@@ -143,9 +115,6 @@ Flight::route('POST /devis', function (): void {
     $refusR7 = $nombreNuits < $nuitsMinimum
         ? [sprintf('Séjour trop court : %d nuits minimum sont requises.', $nuitsMinimum)]
         : [];
-
-    $db = Base::ouvrir();
-    $fonctions = new FunctionBase($db);
 
     // On ne compare que les réservations et fermetures du bungalow demandé.
     $reservations = array_values(array_filter(
@@ -193,6 +162,23 @@ Flight::route('POST /devis', function (): void {
     $detail = [];
     foreach ($prixParNuit as $nuit => $prix) {
         $detail[] = [$nuit, $prix];
+    }
+
+    // Les remises ne se cumulent pas : on retient la plus élevée.
+    $pourcentageApplique = max($pourcentageReduction, $pourcentageFidelite);
+    $sousTotal = array_sum($prixParNuit);
+    $montantReduction = intdiv($sousTotal * $pourcentageApplique + 50, 100);
+    $net = $sousTotal - $montantReduction;
+    $nuitsTaxees = min($nuits, 7);
+    $taxeSejour = $saisie['adultes'] * $nuitsTaxees * Tarification::$taxeParAdulteParNuit;
+    $total = $net + $taxeSejour;
+
+    $joursAvantArrivee = Dates::ecartJours($jour, $saisie['arrivee']);
+    if ($joursAvantArrivee < 7) {
+        $acompte = $net;
+    } else {
+        $acompte = intdiv($net * Tarification::$acomptePourcentage + 99999, 100000) * 1000;
+        $acompte = min($acompte, $net);
     }
 
     page([
