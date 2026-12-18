@@ -6,6 +6,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\FunctionBase;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -56,7 +58,45 @@ Flight::route('GET /', fn() => page());
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
 
-Flight::route('POST /devis', fn() => page());
+Flight::route('POST /devis', function (): void {
+    $saisie = demande();
+    $db = Base::ouvrir();
+    $fonctions = new FunctionBase($db);
+
+    // On ne compare que les réservations et fermetures du bungalow demandé.
+    $reservations = array_values(array_filter(
+        $fonctions->listeReservations(),
+        fn (array $reservation): bool => (int) $reservation['id_bungalow'] === $saisie['id_bungalow']
+    ));
+    $fermetures = array_values(array_filter(
+        $fonctions->listeFermetures(),
+        fn (array $fermeture): bool => (int) $fermeture['id_bungalow'] === $saisie['id_bungalow']
+    ));
+
+    $reservationDisponible = Dates::chevauchement(
+        $reservations,
+        $saisie['arrivee'],
+        $saisie['depart']
+    );
+    $fermetureDisponible = Dates::fermetureDisponible(
+        $fermetures,
+        $saisie['arrivee'],
+        $saisie['depart']
+    );
+
+    page([
+        'saisie' => $saisie,
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
+                ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],
+            ],
+            'detail' => [],
+            'reservable' => $reservationDisponible && $fermetureDisponible,
+        ],
+    ]);
+});
 
 //   POST /reserver       enregistre la réservation
 
