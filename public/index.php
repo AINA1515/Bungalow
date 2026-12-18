@@ -8,6 +8,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\FunctionBase;
+use Bungalows\Tarification;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -75,7 +76,7 @@ Flight::route('POST /devis', function (): void {
         $saisie['adultes']
     );
 
-    $capacite = FunctionAcc::capaciteDuBungalow($saisie['id_bungalow']);
+    $capacite = FunctionBase::capaciteDuBungalow($saisie['id_bungalow']);
 
     if ($capacite === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
@@ -112,16 +113,25 @@ Flight::route('POST /devis', function (): void {
         fn(array $fermeture): bool => (int) $fermeture['id_bungalow'] === $saisie['id_bungalow']
     ));
 
-    $reservationDisponible = Dates::chevauchement(
+    $reservationDisponible = Validation::chevauchement(
         $reservations,
         $saisie['arrivee'],
         $saisie['depart']
     );
-    $fermetureDisponible = Dates::fermetureDisponible(
+    $fermetureDisponible = Validation::fermetureDisponible(
         $fermetures,
         $saisie['arrivee'],
         $saisie['depart']
     );
+
+    $coefficientsSaison = Tarification::coefficientsParNuit(
+        $saisie['arrivee'],
+        $saisie['depart']
+    );
+    $lignesSaison = [];
+    foreach ($coefficientsSaison as $nuit => $coefficient) {
+        $lignesSaison[] = ['Saison de la nuit ' . $nuit, $coefficient . ' %'];
+    }
 
     page([
         'saisie' => $saisie,
@@ -129,10 +139,10 @@ Flight::route('POST /devis', function (): void {
         'message' => ['type' => 'ok', 'texte' => 'Dates, durée, adultes et capacité valides (R1, R3, R4).'],
         'resultat' => [
             'erreurs' => [],
-            'lignes' => [
+            'lignes' => array_merge($lignesSaison, [
                 ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
                 ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],
-            ],
+            ]),
             'detail' => [],
             'reservable' => $reservationDisponible && $fermetureDisponible,
         ],
