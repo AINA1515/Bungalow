@@ -20,8 +20,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 11h50 | ChatGPT (Codex) | Aide sur la syntaxe de la route `/devis` dans `public/index.php` | Gardée | Syntaxe de la route intégrée dans `index.php` | `curl` avec `2027-02-30` : refus date invalide affiché | `a39eb52` |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 2 | 12h14 | ChatGPT (Codex) | Création de la fonction de validation de capacité R3 | Gardée | Fonction `ValidationCapacite` ajoutée dans `src/` | Non exécuté | `03c5022` |
+| 3 | 12h16 | ChatGPT (Codex) | Branchement de la validation R3 dans la route `/devis` | Gardée | Recherche de la capacité du bungalow et affichage du refus R3 | Non exécuté | À compléter après commit |
+| 4 | 12h17 | ChatGPT (Codex) | Extraction de la requête SQL de capacité dans une fonction | Gardée | Ajout de `Base::capaciteDuBungalow()` et appel depuis la route | Non exécuté | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 

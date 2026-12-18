@@ -23,6 +23,17 @@ final class Base
         return $db;
     }
 
+    /** Retourne la capacité du bungalow, ou null si son identifiant n'existe pas. */
+    public static function capaciteDuBungalow(int $id): ?int
+    {
+        $db = self::ouvrir();
+        $requete = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $requete->execute(['id' => $id]);
+        $capacite = $requete->fetchColumn();
+
+        return $capacite === false ? null : (int) $capacite;
+    }
+
     /** Base vide en mémoire, avec le schéma seulement : sert aux tests. */
     public static function enMemoire(): PDO
     {

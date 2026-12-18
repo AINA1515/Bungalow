@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 1 | 18/12 11h50 | 1 | Validation des dates (R1) | `11bead8` | `2027-02-30` : refus date invalide | Vérifié avec un POST `/devis` |
 | 2 | 18/12 11h55 | 1 | Route de devis pour la validation R1 | `c6018cf` | `curl` avec `2027-02-30` : refus affiché | Affichage du refus dans la page |
-| 3 | | | | | | |
+| 3 | 18/12 12h14 | 1 | Fonction de validation de capacité (R3) | `03c5022` | Non exécuté | Fonction prête à être appelée par la route |
 
 ## Relectures croisées
 
