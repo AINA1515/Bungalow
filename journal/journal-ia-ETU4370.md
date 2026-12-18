@@ -24,7 +24,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 | 12h22 | ChatGPT (Codex) | Aide à l'extraction de la requête SQL de capacité dans une fonction | Code proposé puis gardé | Méthode `Base::capaciteDuBungalow()` intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `988139e` |
 | 5 | 12h43 | ChatGPT (Codex) | Réalisation de la validation R4 et déplacement de `capaciteDuBungalow()` dans `FunctionAcc.php` | Code proposé puis intégré par moi | Fonction R4 et déplacement réalisés dans mon projet avec l'aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `75f911e` |
 | 6 | 12h56 | ChatGPT (Codex) | Branchement du contrôle R4 dans la route `/devis` | Code proposé puis intégré par moi | Contrôle de durée et d'adulte ajouté ; refus R3 et R4 regroupés | `curl` : 31 nuits, 0 adulte/5 enfants → refus durée, adulte et capacité affichés | `fdeb57f` |
-| 7 | 14h10 | ChatGPT (Codex) | Création d'une méthode pour calculer le coefficient saisonnier R5 | Proposition à relire | Méthode `Tarification::coefficientSaison()` à relire et intégrer | Non exécuté | À compléter après commit |
+| 7 | 14h10 | ChatGPT (Codex) | Aide à la méthode du coefficient saisonnier R5 | Code proposé puis intégré par moi | Méthode `Tarification::coefficientSaison()` intégrée avec l'aide de ChatGPT sur la logique et la syntaxe | Non exécuté | `470579c` |
+| 8 | 14h17 | ChatGPT (Codex) | Aide au calcul du coefficient R5 pour chaque nuit du séjour | Code proposé, à relire avant commit | Méthode `Tarification::coefficientsParNuit()` ajoutée au projet ; aide de ChatGPT sur l'implémentation et la syntaxe | Non exécuté | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 

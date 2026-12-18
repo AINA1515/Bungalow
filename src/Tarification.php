@@ -36,4 +36,26 @@ final class Tarification
 
         return 100;
     }
+
+    /**
+     * Retourne le coefficient saisonnier de chaque nuit, de l'arrivée incluse au départ exclu.
+     *
+     * @return array<string, int> Dates des nuits associées à leur coefficient R5.
+     */
+    public static function coefficientsParNuit(string $arrivee, string $depart): array
+    {
+        $dateArrivee = Dates::lire($arrivee);
+        $dateDepart = Dates::lire($depart);
+
+        if ($dateArrivee === null || $dateDepart === null || $dateDepart <= $dateArrivee) {
+            throw new InvalidArgumentException('Les dates du séjour doivent être valides et le départ après l’arrivée.');
+        }
+
+        $coefficients = [];
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $coefficients[$nuit] = self::coefficientSaison($nuit);
+        }
+
+        return $coefficients;
+    }
 }
