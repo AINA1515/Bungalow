@@ -25,7 +25,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 12h58 | 1 | Branchement de la validation R4 dans `/devis` | `fdeb57f` | `curl` : Ylang, 31 nuits, 0 adulte/5 enfants → refus durée, adulte et capacité (3 places nécessaires pour 2) | Vérifié avec la commande `curl` |
 | 7 | 18/12 14h11 | 2 | Coefficient saisonnier par nuit (R5) | `470579c` | Non exécuté | Méthode `Tarification::coefficientSaison()` renvoie 100, 120 ou 150 |
 | 8 | 18/12 14h17 | 2 | Coefficient saisonnier pour chaque nuit du séjour (R5) | `e3813ee` | Non exécuté | Méthode `Tarification::coefficientsParNuit()` utilise `Dates::nuits()` |
-| 9 | 18/12 14h24 | 2 | Affichage des coefficients R5 dans `/devis` | À compléter après commit | `curl` du 14 au 16 juillet : libellés des nuits visibles, pourcentages non capturés | Résultat partiel ; relancer avec `grep -A1` |
+| 9 | 18/12 14h24 | 2 | Affichage des coefficients R5 dans `/devis` | `36e1a37` | `curl` du 14 au 16 juillet : libellés des nuits visibles, pourcentages non capturés | Résultat partiel ; relancer avec `grep -A1` |
+| 10 | 18/12 14h38 | 2 | Coefficient week-end (R6) | À compléter après commit | Non exécuté | Retourne 120 le vendredi/samedi et 100 les autres nuits |
 
 ## Relectures croisées
 

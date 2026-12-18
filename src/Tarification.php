@@ -58,4 +58,15 @@ final class Tarification
 
         return $coefficients;
     }
+
+    /** Retourne le coefficient R6 : 120 le vendredi/samedi, 100 les autres jours. */
+    public static function coefficientWeekend(string $nuit): int
+    {
+        $date = Dates::lire($nuit);
+        if ($date === null) {
+            throw new InvalidArgumentException('La date de la nuit doit être une vraie date au format AAAA-MM-JJ.');
+        }
+
+        return in_array((int) $date->format('N'), [5, 6], true) ? 120 : 100;
+    }
 }
