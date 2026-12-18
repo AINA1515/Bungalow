@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `7f3cc26` | Relecture des validations du niveau 1 et vérification des jeux d'essai (dates, durée, adultes et capacité). | Regroupement des contrôles des deux membres dans `Validation.php` et intégration dans la route `/devis` (`56aab66`). |
 | 2 | | | |
 | 3 | | | |
 
