@@ -66,11 +66,11 @@ Flight::route('POST /devis', function (): void {
     // On ne compare que les réservations et fermetures du bungalow demandé.
     $reservations = array_values(array_filter(
         $fonctions->listeReservations(),
-        fn (array $reservation): bool => (int) $reservation['id_bungalow'] === $saisie['id_bungalow']
+        fn(array $reservation): bool => (int) $reservation['id_bungalow'] === $saisie['id_bungalow']
     ));
     $fermetures = array_values(array_filter(
         $fonctions->listeFermetures(),
-        fn (array $fermeture): bool => (int) $fermeture['id_bungalow'] === $saisie['id_bungalow']
+        fn(array $fermeture): bool => (int) $fermeture['id_bungalow'] === $saisie['id_bungalow']
     ));
 
     $reservationDisponible = Dates::chevauchement(
