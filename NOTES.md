@@ -26,13 +26,20 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | Date impossible `2027-02-30` | Refuser la demande avec le message de date invalide | `curl` en POST sur `/devis` |
+| 2 | R2 | Nouvelle arrivée le jour du départ de la réservation précédente | Accepter : le départ est exclu de la période occupée | Jeu d’essai de disponibilité de niveau 1 |
+| 3 | R3 | 2 adultes et 5 enfants pour un bungalow de 4 places | Refuser : `2 + plafond(5/2) = 5` places nécessaires | `curl` sur `/devis` |
+| 4 | R7 | Séjour de 3 nuits du 24 au 27 décembre | Refuser : 5 nuits minimum sont exigées | `curl` sur `/devis` |
+| 5 | R13-R14 | Annulation 13 jours avant une arrivée le 14 juillet, puis le 15 juillet | Appliquer 30 % hors haute saison et 70 % si la nuit d’arrivée est en haute saison | Vérification des seuils avec `php -r` |
 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 14 jours ou plus | 0 % | 0 % à partir de 28 jours |
+| 7 à 13 jours | 30 % | 30 % de 14 à 27 jours |
+| 2 à 6 jours | 70 % | 70 % de 4 à 13 jours |
+| 0 ou 1 jour, ou arrivée dépassée | 100 % | 100 % de 0 à 3 jours, ou arrivée dépassée |
 
 ## Réponses aux questions
 
