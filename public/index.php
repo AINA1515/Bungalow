@@ -91,6 +91,10 @@ Flight::route('POST /devis', function (): void {
         Reduction::$base * (100 - $pourcentageApplique),
         100
     );
+    $nuitsTaxees = min($nuits, 7);
+    $taxeSejour = $saisie['adultes']
+        * $nuitsTaxees
+        * Reduction::$taxeParAdulteParNuit;
 
     if ($capacite === null) {
         $refus[] = 'Le bungalow sélectionné n’existe pas.';
@@ -148,6 +152,7 @@ Flight::route('POST /devis', function (): void {
                 ['Remise fidélité', $pourcentageFidelite . ' %'],
                 ['Remise appliquée', $pourcentageApplique . ' %'],
                 ['Prix après réduction (test)', $prixApresReduction . ' Ar par nuit'],
+                ['Taxe de séjour', $taxeSejour . ' Ar'],
                 ['Réservation disponible', $reservationDisponible ? 'Oui' : 'Non'],
                 ['Pas de fermeture pendant le séjour', $fermetureDisponible ? 'Oui' : 'Non'],
             ],

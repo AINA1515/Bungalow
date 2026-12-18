@@ -10,6 +10,9 @@ final class Reduction
     /** Prix de base temporaire utilisé pour les tests, en ariary par nuit. */
     public static int $base = 180000;
 
+    /** Taxe de séjour par adulte et par nuit, en ariary. */
+    public static int $taxeParAdulteParNuit = 2000;
+
     /**
      * Retourne le pourcentage de remise longue durée.
      *
