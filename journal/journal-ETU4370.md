@@ -39,7 +39,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
 | 1 | `c9c4dc5` | À transmettre à Aina : `/devis` appelle `Dates::chevauchement()` et `Dates::fermetureDisponible()`, qui n'existent plus dans `Dates.php`; ces méthodes sont dans `Validation.php`. Le contrôle charge aussi les réservations et les filtre en PHP, alors que l'énoncé demande une requête SQL paramétrée qui compte les conflits. | Regroupement des contrôles des deux membres dans `Validation.php` et intégration dans la route `/devis` (`56aab66`). |
-| 2 | | | |
+| 2 | `d616436` | À transmettre à Aina : `Tarification::$base = 180000` est déclarée mais n'est pas utilisée ; le devis récupère le prix de base depuis la base de données. Supprimer cette propriété ou clarifier son rôle pour éviter deux sources de prix. | À compléter après retour |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
