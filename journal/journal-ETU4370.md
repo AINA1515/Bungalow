@@ -21,7 +21,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 11h55 | 1 | Route de devis pour la validation R1 | `c6018cf` | `curl` avec `2027-02-30` : refus affiché | Affichage du refus dans la page |
 | 3 | 18/12 12h14 | 1 | Fonction de validation de capacité (R3) | `03c5022` | Non exécuté | Fonction prête à être appelée par la route |
 | 4 | 18/12 12h19 | 1 | Route et lecture de capacité pour R3 | `988139e` |  Vanille 2 adultes/4 enfants accepté ; 2 adultes/5 enfants refusé | Cas prévus, résultat à confirmer avec `curl` |
-| 5 | 18/12 12h43 | 1 | Fonction de validation R4 et déplacement de `capaciteDuBungalow()` | À compléter après commit | Non exécuté | Fonction R4 prête ; branchement dans la route à faire |
+| 5 | 18/12 12h43 | 1 | Fonction de validation R4 et déplacement de `capaciteDuBungalow()` | `75f911e` | Non exécuté | Fonction R4 prête ; méthode déplacée dans `FunctionAcc.php` |
+| 6 | 18/12 12h56 | 1 | Branchement de la validation R4 dans `/devis` | À compléter après commit | Non exécuté | Les refus R4 et R3 sont réunis avant affichage |
 
 ## Relectures croisées
 

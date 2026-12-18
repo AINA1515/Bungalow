@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\FunctionAcc;
 use Bungalows\ValidationCapacite;
 use Bungalows\ValidationDates;
+use Bungalows\ValidationSejour;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -68,22 +69,26 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
+    $refus = ValidationSejour::verifier(
+        $saisie['arrivee'],
+        $saisie['depart'],
+        $saisie['adultes']
+    );
+
     $capacite = FunctionAcc::capaciteDuBungalow($saisie['id_bungalow']);
 
     if ($capacite === null) {
-        page([
-            'saisie' => $saisie,
-            'jour' => $jour,
-            'resultat' => ['erreurs' => ['Le bungalow sélectionné n’existe pas.']],
-        ]);
-        return;
+        $refus[] = 'Le bungalow sélectionné n’existe pas.';
+    } else {
+        $refus = array_merge(
+            $refus,
+            ValidationCapacite::verifier(
+                $saisie['adultes'],
+                $saisie['enfants'],
+                $capacite
+            )
+        );
     }
-
-    $refus = ValidationCapacite::verifier(
-        $saisie['adultes'],
-        $saisie['enfants'],
-        $capacite
-    );
 
     if ($refus !== []) {
         page([
@@ -97,7 +102,7 @@ Flight::route('POST /devis', function (): void {
     page([
         'saisie' => $saisie,
         'jour' => $jour,
-        'message' => ['type' => 'ok', 'texte' => 'Les dates et la capacité sont valides (R1, R3).'],
+        'message' => ['type' => 'ok', 'texte' => 'Dates, durée, adultes et capacité valides (R1, R3, R4).'],
     ]);
 });
 // Routes à ajouter ensuite (voir tp-etudiant.md) :
