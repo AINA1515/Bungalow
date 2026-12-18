@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 14h33 | 2 / R8 | Calcul de la remise longue durée | `b3f4085` | 7 nuits : 10 %, 14 nuits : 15 % | La remise est appliquée au prix de test |
 | 5 | 18/12 14h44 | 2 / R9 | Calcul de la remise fidélité | `2de06b2` | Client avec 2 ou 5 séjours terminés | La haute saison désactive la remise fidélité |
 | 6 | 18/12 14h53 | 2 / R11 | Ajout de la taxe de séjour pour les adultes | `04bec05` | Taxe sur les 7 premières nuits | Les enfants sont exonérés |
+| 7 | 18/12 15h15 | 2 / R12 | Calcul de l'acompte, du sous-total, du net et du total dans `/devis` | `43ac0b5` | Acompte de 30 %, arrondi au millier, et net entier à moins de 7 jours | L'acompte ne dépasse pas le net ; la taxe est ajoutée au total |
 
 ## Relectures croisées
 
