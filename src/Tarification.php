@@ -191,4 +191,26 @@ final class Tarification
 
         return 100;
     }
+
+    /**
+     * Calcule la pénalité, le remboursement et le reste dû selon R13.
+     *
+     * @return array{pourcentage:int, penalite:int, remboursement:int, reste_du:int}
+     */
+    public static function calculerAnnulation(
+        int $net,
+        int $verse,
+        int $joursAvantArrivee,
+        bool $arriveeHauteSaison
+    ): array {
+        $pourcentage = self::pourcentagePenalite($joursAvantArrivee, $arriveeHauteSaison);
+        $penalite = (int) round($net * $pourcentage / 100, 0, PHP_ROUND_HALF_UP);
+
+        return [
+            'pourcentage' => $pourcentage,
+            'penalite' => $penalite,
+            'remboursement' => max(0, $verse - $penalite),
+            'reste_du' => max(0, $penalite - $verse),
+        ];
+    }
 }
