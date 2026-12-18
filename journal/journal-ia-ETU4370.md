@@ -23,7 +23,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3 | 12h16 | ChatGPT (Codex) | Aide au branchement de la validation R3 dans la route `/devis` | Code proposé puis gardé | Route intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `988139e` |
 | 4 | 12h22 | ChatGPT (Codex) | Aide à l'extraction de la requête SQL de capacité dans une fonction | Code proposé puis gardé | Méthode `Base::capaciteDuBungalow()` intégrée et commitée par moi, avec aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `988139e` |
 | 5 | 12h43 | ChatGPT (Codex) | Réalisation de la validation R4 et déplacement de `capaciteDuBungalow()` dans `FunctionAcc.php` | Code proposé puis intégré par moi | Fonction R4 et déplacement réalisés dans mon projet avec l'aide de ChatGPT pour l'implémentation et la syntaxe | Non exécuté | `75f911e` |
-| 6 | 12h56 | ChatGPT (Codex) | Branchement du contrôle R4 dans la route `/devis` | Code proposé puis intégré par moi | Contrôle de durée et d'adulte ajouté ; refus R3 et R4 regroupés | Non exécuté | À compléter après commit |
+| 6 | 12h56 | ChatGPT (Codex) | Branchement du contrôle R4 dans la route `/devis` | Code proposé puis intégré par moi | Contrôle de durée et d'adulte ajouté ; refus R3 et R4 regroupés | `curl` : 31 nuits, 0 adulte/5 enfants → refus durée, adulte et capacité affichés | `fdeb57f` |
 
 ## Bilan personnel (trois à cinq lignes)
 

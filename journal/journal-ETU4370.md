@@ -22,7 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 12h14 | 1 | Fonction de validation de capacité (R3) | `03c5022` | Non exécuté | Fonction prête à être appelée par la route |
 | 4 | 18/12 12h19 | 1 | Route et lecture de capacité pour R3 | `988139e` |  Vanille 2 adultes/4 enfants accepté ; 2 adultes/5 enfants refusé | Cas prévus, résultat à confirmer avec `curl` |
 | 5 | 18/12 12h43 | 1 | Fonction de validation R4 et déplacement de `capaciteDuBungalow()` | `75f911e` | Non exécuté | Fonction R4 prête ; méthode déplacée dans `FunctionAcc.php` |
-| 6 | 18/12 12h56 | 1 | Branchement de la validation R4 dans `/devis` | À compléter après commit | Non exécuté | Les refus R4 et R3 sont réunis avant affichage |
+| 6 | 18/12 12h58 | 1 | Branchement de la validation R4 dans `/devis` | `fdeb57f` | `curl` : Ylang, 31 nuits, 0 adulte/5 enfants → refus durée, adulte et capacité (3 places nécessaires pour 2) | Vérifié avec la commande `curl` |
 
 ## Relectures croisées
 
