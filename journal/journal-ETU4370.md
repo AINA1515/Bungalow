@@ -29,7 +29,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 10 | 18/12 14h38 | 2 | Coefficient week-end (R6) | `20eeed6` | Non exécuté | Retourne 120 le vendredi/samedi et 100 les autres nuits |
 | 11 | 18/12 14h43 | 2 | Fonction de lecture du prix de base du bungalow (R6) | `f9063e1` | Non exécuté | Lecture de `prix_base` avec une requête préparée |
 | 12 | 18/12 14h50 | 2 | Calcul et affichage du prix de chaque nuit (R6) | `2d103f9` | `curl` Ylang du 14 au 19 juillet : 144 000, 180 000, 216 000, 216 000 et 180 000 Ar ; `php -r` : 1,5 Ar arrondi à 2 Ar | Saison, vendredi/samedi et arrondi demi-supérieur vérifiés |
-| 13 | 18/12 15h00 | 2 | Fonction de calcul du séjour minimal (R7) | À compléter après commit | Non exécuté | Renvoie 5 nuits pour Noël, sinon 3 en haute saison, sinon 1 |
+| 13 | 18/12 15h00 | 2 | Fonction de calcul du séjour minimal (R7) | `5a82291` | Non exécuté | Renvoie 5 nuits pour Noël, sinon 3 en haute saison, sinon 1 |
 
 ## Relectures croisées
 
