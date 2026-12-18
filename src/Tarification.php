@@ -157,4 +157,38 @@ final class Tarification
 
         return false;
     }
+
+    /**
+     * Retourne le pourcentage de pénalité R13, avec les seuils R14 selon la nuit d'arrivée.
+     * $arriveeHauteSaison doit être calculé à partir de la seule date d'arrivée.
+     */
+    public static function pourcentagePenalite(int $joursAvantArrivee, bool $arriveeHauteSaison): int
+    {
+        if ($arriveeHauteSaison) {
+            if ($joursAvantArrivee >= 28) {
+                return 0;
+            }
+            if ($joursAvantArrivee >= 14) {
+                return 30;
+            }
+            if ($joursAvantArrivee >= 4) {
+                return 70;
+            }
+
+            return 100;
+            
+        }
+
+        if ($joursAvantArrivee >= 14) {
+            return 0;
+        }
+        if ($joursAvantArrivee >= 7) {
+            return 30;
+        }
+        if ($joursAvantArrivee >= 2) {
+            return 70;
+        }
+
+        return 100;
+    }
 }

@@ -32,6 +32,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 12 | 14h46 | ChatGPT (Codex) | Calcul du prix par nuit avec coefficients R5/R6 et arrondi | conseil | Prix calculés et affichés nuit par nuit | `curl` Ylang du 14 au 19 juillet : montants attendus affichés ; `php -r` confirme l'arrondi de 1,5 à 2 Ar | `2d103f9` |
 | 13 | 15h00 | ChatGPT (Codex) | une petit syntaxe de la Fonction de calcul du séjour minimum R7 | Code proposé,puis modifier | Méthode `Tarification::nuitsMinimum()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation | Non exécuté | `5a82291` |
 | 14 | 15h09 | ChatGPT (Codex) | Intégration de R7 dans la route `/devis` | modifiee | Vérification de la durée minimale et combinaison des refus R7/R2 ajoutées | `curl` : Vanille du 24 au 27 décembre 2027 refusé, minimum de 5 nuits affiché | `642dddf` |
+| 15 | 15h48 | ChatGPT (Codex) | Fonction de choix du taux de pénalité R13 selon le délai et R14 | modifiee | Méthode `Tarification::pourcentagePenalite()` ajoutée au projet avec l'aide de ChatGPT pour l'implémentation | Non exécuté | À compléter après commit |
 
 ## Bilan personnel (trois à cinq lignes)
 
